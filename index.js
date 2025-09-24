@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import connectToDB from "./config/db.js";
 import urlRouter from "./routes/new.js";
+import { redirectToUrl } from "./controllers/ShortUrl.js";
 
 dotenv.config();
 
@@ -10,15 +11,11 @@ const port = process.env.PORT;
 app.use(express.json())
 
 app.use("/api/url", urlRouter); 
+app.get("/:shortId", redirectToUrl);
 
-(async () => {
-  try {
-    await connectToDB();
+
+    connectToDB();
     app.listen(port, () =>
       console.log(`Server running on port ${port}`)
     );
-  } catch (err) {
-    console.error("Failed to connect to DB. Server not started.");
-  }
-})();
 
